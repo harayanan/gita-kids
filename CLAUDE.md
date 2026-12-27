@@ -60,8 +60,8 @@ Illustrations are served from `public/illustrations/{chapter-slug}/{verse}.png` 
 1. `SpeakerTag` — speaker badge
 2. Illustration (full-bleed image)
 3. `SanskritText` — devanagari + transliteration
-4. `DhatuBreakdown` — collapsible word-by-word etymology accordion
-5. `Tooltip` (React island) — glossary hover tooltips in meaning text
+4. `Tooltip` (React island) — glossary hover tooltips in meaning text (the meaning sits directly under the Sanskrit)
+5. `DhatuBreakdown` — collapsible word-by-word etymology accordion
 6. `StoryBlock` — narrative story with drop cap
 7. Reflection question
 8. `FolkArtBorder` — inline SVG folk art decorative borders (5 style variants)

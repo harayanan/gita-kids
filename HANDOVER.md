@@ -27,6 +27,10 @@ The complete Bhagavad Gita is live at https://gitakids.com — all 18 chapters, 
 
 Plus **Gitamahatmyam** (18 stories) and front/back matter. Build: 747 pages.
 
+## Session 2026-12-27: Verse page order (deployed)
+
+- Verse pages now show the English meaning directly under the Sanskrit and transliteration, followed by the word-by-word section, then the story (`ShlokaCard.astro`). Applies to all 701 verses; CLAUDE.md component list updated.
+
 ## Session 2026-11-02: Chapter-card thumbnails, Dhyanashloka IAST, four verse text fixes
 
 - **Home chapter cards** show the chapter cover as a 640px thumbnail (`cover-thumb.avif/.webp`, ~75 KB each, lazy-loaded). `scripts/optimize-images.mjs` now builds them from each `cover.png`; run it after replacing a cover.
@@ -456,4 +460,4 @@ Open next steps:
 - Android signing/version: `android/app/build.gradle` (debug `signingConfig`, version from `APP_BUILD_NUMBER`) + `android/app/signing-debug.keystore`
 - Native app shell (system bars, status bar, back button): `<script>`/`<style>` blocks in `src/layouts/BaseLayout.astro`
 
-Last reviewed: 2026-11-02
+Last reviewed: 2026-12-27

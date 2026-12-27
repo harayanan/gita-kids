@@ -93,20 +93,8 @@ const {
     <SanskritText sanskrit={sanskrit} transliteration={transliteration} />
   </div>
 
-  <!-- 5. Dhatu Breakdown -->
-  <div class="scroll-reveal" style="transition-delay: 0.2s">
-    <DhatuBreakdown breakdown={dhatu_breakdown} />
-  </div>
-
-  <!-- Divider -->
-  <div class="flex items-center gap-4 my-8 scroll-reveal" style="transition-delay: 0.25s">
-    <div class="flex-1 h-px bg-gold/20"></div>
-    <span lang="sa" class="font-devanagari text-gold/40 text-lg" aria-hidden="true">॥</span>
-    <div class="flex-1 h-px bg-gold/20"></div>
-  </div>
-
-  <!-- 6. Simple Meaning -->
-  <div class="py-6 scroll-reveal" style="transition-delay: 0.3s">
+  <!-- 5. Simple Meaning -->
+  <div class="mb-8 scroll-reveal" style="transition-delay: 0.2s">
     <FolkArtBorder style={folkArtStyle} compact>
       <div class="border-l-[3px] border-gold/40 pl-3 sm:pl-6">
         <p class="font-body text-lg sm:text-xl md:text-2xl leading-relaxed text-gray-800">
@@ -114,6 +102,18 @@ const {
         </p>
       </div>
     </FolkArtBorder>
+  </div>
+
+  <!-- 6. Dhatu Breakdown -->
+  <div class="scroll-reveal" style="transition-delay: 0.25s">
+    <DhatuBreakdown breakdown={dhatu_breakdown} />
+  </div>
+
+  <!-- Divider -->
+  <div class="flex items-center gap-4 my-8 scroll-reveal" style="transition-delay: 0.3s">
+    <div class="flex-1 h-px bg-gold/20"></div>
+    <span lang="sa" class="font-devanagari text-gold/40 text-lg" aria-hidden="true">॥</span>
+    <div class="flex-1 h-px bg-gold/20"></div>
   </div>
 
   <!-- 7. The Story -->
