@@ -16,6 +16,12 @@ const isLastVerse = !nextVerse;
 function padVerse(n: number): string {
   return String(n).padStart(3, '0');
 }
+
+// Swipe targets mirror the bottom bar's Prev / Next buttons.
+const swipePrev = prevVerse ? `/chapters/${chapterSlug}/${padVerse(prevVerse)}` : '';
+const swipeNext = nextVerse
+  ? `/chapters/${chapterSlug}/${padVerse(nextVerse)}`
+  : nextChapter ? `/chapters/${nextChapter.slug}` : '';
 ---
 
 <!-- Desktop inline nav -->
@@ -80,6 +86,7 @@ function padVerse(n: number): string {
 {/* Mobile fixed bottom nav (bottom position only) */}
 {position === 'bottom' && (
   <>
+    <div hidden data-swipe-nav data-prev={swipePrev} data-next={swipeNext}></div>
     {/* Spacer reserves the bar's height plus the Android/iOS safe-area inset so the end of the page is not hidden. */}
     <div class="h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true"></div>
     <nav
@@ -142,3 +149,59 @@ function padVerse(n: number): string {
     </nav>
   </>
 )}
+
+<script>
+  // Touch swipe between verses: swipe left for the next verse, right for the previous one.
+  // Ignored for vertical or short drags, while pinch-zoomed or searching, near the screen
+  // edges (the phone's own back gesture), and inside anything that scrolls sideways.
+  const nav = document.querySelector<HTMLElement>('[data-swipe-nav]');
+  const EDGE = 28;
+  const MAX_MS = 800;
+
+  const scrollsSideways = (el: Element | null) => {
+    for (; el && el !== document.body; el = el.parentElement) {
+      const overflowX = getComputedStyle(el).overflowX;
+      if ((overflowX === 'auto' || overflowX === 'scroll') && el.scrollWidth > el.clientWidth) return true;
+    }
+    return false;
+  };
+
+  if (nav) {
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let tracking = false;
+
+    addEventListener('touchstart', (e) => {
+      tracking = false;
+      if (e.touches.length !== 1) return;
+      if (document.body.classList.contains('search-open')) return;
+      if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+      const touch = e.touches[0];
+      if (touch.clientX < EDGE || touch.clientX > innerWidth - EDGE) return;
+      const target = e.target as Element;
+      if (target.closest('input, textarea, select, [contenteditable], audio, video')) return;
+      if (scrollsSideways(target)) return;
+      startX = touch.clientX;
+      startY = touch.clientY;
+      startTime = e.timeStamp;
+      tracking = true;
+    }, { passive: true });
+
+    addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+
+    addEventListener('touchend', (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const touch = e.changedTouches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      if (e.timeStamp - startTime > MAX_MS) return;
+      if (Math.abs(dx) < Math.max(60, innerWidth * 0.2)) return;
+      if (Math.abs(dy) > Math.abs(dx) * 0.5) return;
+      if (getSelection()?.toString()) return;
+      const url = dx < 0 ? nav.dataset.next : nav.dataset.prev;
+      if (url) location.href = url;
+    }, { passive: true });
+  }
+</script>

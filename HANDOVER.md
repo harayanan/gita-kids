@@ -30,6 +30,7 @@ Plus **Gitamahatmyam** (18 stories) and front/back matter. Build: 747 pages.
 ## Session 2026-12-27: Verse page order (deployed)
 
 - Verse pages now show the English meaning directly under the Sanskrit and transliteration, followed by the word-by-word section, then the story (`ShlokaCard.astro`). Applies to all 701 verses; CLAUDE.md component list updated.
+- **Swipe between verses** (`VerseNav.astro` script): swipe left = next verse (next chapter after the last verse), swipe right = previous verse; same targets as the bottom bar. Ignored for drags under max(60px, 20% width), mostly-vertical drags, drags over 800 ms, touches starting within 28px of the screen edge (system back gesture), pinch-zoom, open search, text selection, and sideways-scrolling elements. Tested with simulated touch in Chromium; needs a check on a phone and in the Android app.
 
 ## Session 2026-11-02: Chapter-card thumbnails, Dhyanashloka IAST, four verse text fixes
 
